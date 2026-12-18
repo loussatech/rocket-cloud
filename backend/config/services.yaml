@@ -8,7 +8,7 @@ parameters:
     env(ROCKET_MAILER_TOKEN): ''
     # Suite mode: client ID of Rocket Mailer in Rocket Auth (audience of the tokens of Rocket Cloud).
     env(ROCKET_MAILER_AUDIENCE): 'rocket-mailer'
-    env(UPDATE_REPOSITORY): 'fayouz/rocket-cloud'
+    env(UPDATE_REPOSITORY): 'loussatech/rocket-cloud'
 
 services:
     _defaults:

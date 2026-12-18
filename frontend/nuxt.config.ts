@@ -19,8 +19,8 @@ export default defineNuxtConfig({
     public: {
       apiBase: 'http://localhost:8200',
       // Dashboard shortcuts.
-      docsUrl: 'https://github.com/fayouz/rocket-cloud/tree/develop/docs/content',
-      changelogUrl: 'https://github.com/fayouz/rocket-cloud/blob/develop/CHANGELOG.md',
+      docsUrl: 'https://github.com/loussatech/rocket-cloud/tree/develop/docs/content',
+      changelogUrl: 'https://github.com/loussatech/rocket-cloud/blob/develop/CHANGELOG.md',
     },
   },
 })

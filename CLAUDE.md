@@ -1,6 +1,6 @@
 # Rocket Cloud
 
-Brique du Middleware Rocket. Socle commun : [rocket-core](https://github.com/fayouz/rocket-core) (bundle Symfony `rocket/core-bundle` + layer Nuxt `@rocket/core`), à lire avant de modifier les comptes, le SSO, les applications, le tableau de bord ou la mise en page : ce code n'est pas ici.
+Brique du Middleware Rocket. Socle commun : [rocket-core](https://github.com/loussatech/rocket-core) (bundle Symfony `rocket/core-bundle` + layer Nuxt `@rocket/core`), à lire avant de modifier les comptes, le SSO, les applications, le tableau de bord ou la mise en page : ce code n'est pas ici.
 
 ## Repères
 - `app_id` `cloud`, jetons d'application `rca_…`, ports front 3200 · api 8200 · docs 3201.

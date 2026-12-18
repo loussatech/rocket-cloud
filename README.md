@@ -1,6 +1,6 @@
 # Rocket Cloud
 
-Stockage et partage de fichiers, depuis le navigateur ou depuis vos applications : un **espace privé** par utilisateur (dossiers, dépôt par glisser-déposer, aperçu, quota), des **liens de partage** publics (mot de passe, expiration, limite de téléchargements) envoyés par email via Rocket Mailer, et une API pour déposer et relire des fichiers au nom des utilisateurs. Brique du Middleware Rocket, sur la même stack que [Rocket Auth](https://github.com/fayouz/rocket-auth), [Rocket Mailer](https://github.com/fayouz/rocket-mailer) et [Rocket Print](https://github.com/fayouz/rocket-print).
+Stockage et partage de fichiers, depuis le navigateur ou depuis vos applications : un **espace privé** par utilisateur (dossiers, dépôt par glisser-déposer, aperçu, quota), des **liens de partage** publics (mot de passe, expiration, limite de téléchargements) envoyés par email via Rocket Mailer, et une API pour déposer et relire des fichiers au nom des utilisateurs. Brique du Middleware Rocket, sur la même stack que [Rocket Auth](https://github.com/loussatech/rocket-auth), [Rocket Mailer](https://github.com/loussatech/rocket-mailer) et [Rocket Print](https://github.com/loussatech/rocket-print).
 
 | Dossier | Stack |
 |---|---|
@@ -8,7 +8,7 @@ Stockage et partage de fichiers, depuis le navigateur ou depuis vos applications
 | `frontend/` | Nuxt 4, Nuxt UI 4 |
 | `docs/` | Site de documentation (Nuxt UI + Nuxt Content), avec le changelog sur `/changelog` : `cd docs && npm install && npm run dev`, puis http://localhost:3201 |
 
-Le socle commun (comptes, LDAP, SSO, applications, tableau de bord, mises à jour, modes autonome et suite) vient de **[rocket-core](https://github.com/fayouz/rocket-core)** : le bundle Symfony `rocket/core-bundle` (Composer) et le layer Nuxt `@rocket/core` (npm). Pour travailler sur les deux à la fois : `ROCKET_CORE_LAYER=../../rocket-core/nuxt npm run dev` côté front, et un dépôt `path` Composer côté backend.
+Le socle commun (comptes, LDAP, SSO, applications, tableau de bord, mises à jour, modes autonome et suite) vient de **[rocket-core](https://github.com/loussatech/rocket-core)** : le bundle Symfony `rocket/core-bundle` (Composer) et le layer Nuxt `@rocket/core` (npm). Pour travailler sur les deux à la fois : `ROCKET_CORE_LAYER=../../rocket-core/nuxt npm run dev` côté front, et un dépôt `path` Composer côté backend.
 
 ## Démarrage rapide
 
@@ -55,7 +55,7 @@ cd frontend && npm install && npm run dev -- --port 3200   # NUXT_PUBLIC_API_BAS
 - Vers un fichier ou un dossier (sous-dossiers compris), ouverts **sans compte** sur `/s/<jeton>`.
 - Options : mot de passe (haché, envoyé en `POST`, jamais dans une URL), date d'expiration, nombre maximal de téléchargements, message.
 - **Mes partages** : état (actif, expiré, épuisé), nombre de téléchargements, copie du lien, suppression immédiate. Un lien cesse de fonctionner si son propriétaire est désactivé.
-- **Envoi par email** aux destinataires (20 au maximum) par [Rocket Mailer](https://github.com/fayouz/rocket-mailer) : Rocket Cloud y est une application externe qui envoie au nom de l'utilisateur. `ROCKET_MAILER_URL` (API de Rocket Mailer), `ROCKET_MAILER_TOKEN` (jeton `rma_…` de l'application déclarée dans Rocket Mailer, avec impersonation ; inutile en mode suite, où Rocket Cloud utilise un jeton de Rocket Auth pour l'audience `rocket-mailer`) et `FRONTEND_URL` (base des liens). Vides : pas d'email, les liens se transmettent à la main.
+- **Envoi par email** aux destinataires (20 au maximum) par [Rocket Mailer](https://github.com/loussatech/rocket-mailer) : Rocket Cloud y est une application externe qui envoie au nom de l'utilisateur. `ROCKET_MAILER_URL` (API de Rocket Mailer), `ROCKET_MAILER_TOKEN` (jeton `rma_…` de l'application déclarée dans Rocket Mailer, avec impersonation ; inutile en mode suite, où Rocket Cloud utilise un jeton de Rocket Auth pour l'audience `rocket-mailer`) et `FRONTEND_URL` (base des liens). Vides : pas d'email, les liens se transmettent à la main.
 
 ### API pour les applications
 ```bash
@@ -77,7 +77,7 @@ curl -X POST https://cloud.exemple.com/api/files \
 
 `.github/workflows/ci.yml` :
 - à chaque push et pull request : lint du container, validation du schéma Doctrine, PHPUnit, puis ESLint, typecheck et build du front et de la documentation ; la démo complète est lancée et ses scénarios vérifiés ;
-- sur `main`, `develop` et les tags `v*` : images `ghcr.io/fayouz/rocket-cloud-api` et `ghcr.io/fayouz/rocket-cloud-front`.
+- sur `main`, `develop` et les tags `v*` : images `ghcr.io/loussatech/rocket-cloud-api` et `ghcr.io/loussatech/rocket-cloud-front`.
 
 Le worker utilise l'image API avec `php bin/console messenger:consume async scheduler_default` (notifications de partage, et vérifications de santé planifiées).
 

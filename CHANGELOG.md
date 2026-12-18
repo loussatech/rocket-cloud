@@ -4,6 +4,9 @@ Toutes les évolutions notables de Rocket Cloud. Le format suit [Keep a Changelo
 
 ## [Non publié]
 
+### Modifié
+- Dépôts et images sous l'organisation loussatech.
+
 ### Ajouté
 
 - **Sélecteur de fichiers intégrable** : `embed.js` (`RocketCloud.mount()` et le web component `<rocket-cloud-picker>`) affiche dans une autre application les dossiers et fichiers de son utilisateur, pour choisir un fichier (filtré par type : `accept`, par exemple `.docx`) ou un dossier (`mode="folder"`). Page `/embed/picker`, jeton d’intégration délivré par l’application, origines autorisées dans **Administration → Applications** ; une session d’intégration ne fait que lire. Utilisé par Rocket Dispatch pour sa bibliothèque de modèles.

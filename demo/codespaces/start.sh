@@ -6,7 +6,7 @@ cd "$(dirname "$0")/../.."
 APP_NAME="Rocket Cloud"
 FRONT_PORT=3200
 DOCS_PORT=3201
-REPOSITORY=fayouz/rocket-cloud
+REPOSITORY=loussatech/rocket-cloud
 
 if [ -n "${CODESPACE_NAME:-}" ]; then
   public_url() { echo "https://${CODESPACE_NAME}-$1.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"; }
